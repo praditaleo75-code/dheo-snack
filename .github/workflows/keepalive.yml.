@@ -1,0 +1,16 @@
+name: Supabase keep-alive
+on:
+  schedule:
+    - cron: '0 3 */3 * *'
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping database
+        run: |
+          curl --fail --silent --show-error --max-time 60 \
+            -X POST 'https://aaiblqmgcurohtrrqrfv.supabase.co/rest/v1/rpc/dheo_ping' \
+            -H 'apikey: sb_publishable_WodZdnXyTQCxp0ac1_JsiQ_9hWK7REj' \
+            -H 'Content-Type: application/json' \
+            -d '{}'
